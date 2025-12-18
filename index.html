@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Master - 实时SQL优化与格式化</title>
+    <meta name="description" content="一个受sql-format启发的MySQL SQL语句优化工具，解决数据库脚本重复执行问题。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Fira+Code&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="logo">SQL MASTER</div>
+        <div class="status-badge" id="statusBadge"
+            style="display: none; font-size: 0.8rem; color: var(--accent-color); border: 1px solid var(--accent-color); padding: 0.2rem 0.6rem; border-radius: 1rem;">
+            已优化</div>
+    </header>
+
+    <main>
+        <section class="editor-container">
+            <div class="label-bar">
+                <span class="label">原始 SQL (MySQL)</span>
+                <button class="btn-clear" id="btnClear">清空</button>
+            </div>
+            <textarea id="inputSql" placeholder="在此粘贴您的 SQL 语句...
+示例：
+CREATE TABLE users (id INT);
+INSERT INTO users (id) VALUES (1);
+ALTER TABLE users ADD COLUMN email VARCHAR(100);"></textarea>
+        </section>
+
+        <section class="editor-container">
+            <div class="label-bar">
+                <span class="label">优化后的 SQL</span>
+                <button class="btn-copy" id="btnCopy">复制</button>
+            </div>
+            <div class="output-area" id="outputSql"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>基于 Gitee godymho/sql-format 核心逻辑实现</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
